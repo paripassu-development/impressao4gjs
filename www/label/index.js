@@ -52,6 +52,7 @@ var tabela_nutricional_linear_1 = require("./tabela-nutricional-linear");
 var tabela_nutricional_v2_1 = require("./tabela-nutricional-v2");
 var tabela_nutricional_vertical_1 = require("./tabela-nutricional-vertical");
 var tabela_nutricional_vertical_reduzida_1 = require("./tabela-nutricional-vertical-reduzida");
+var tabela_nutricional_desenho_1 = require("./tabela-nutricional-desenho");
 var text_1 = require("./text");
 exports.GS1_DATE_PATTERN = "YYmmDD";
 exports.BARCODE_IMG_ELEMENT_ID = "barcode-img";
@@ -149,21 +150,36 @@ var create = function (id, model, textBindings) { return __awaiter(_this, void 0
                         },
                         tabelaNutricionalVertical: function () {
                             return new Promise(function (resolve) {
-                                tabela_nutricional_vertical_1.tabelaNutricionalVertical.drawTable(ctx, fabricCanvas, model.impressao.resolucaoDpi, elemento, textBindings);
+                                if (tabela_nutricional_desenho_1.usesTabelaDoEditor(model)) {
+                                    tabela_nutricional_desenho_1.drawNutritionTable(ctx, model.impressao.resolucaoDpi, elemento, textBindings, "tabular", "regular");
+                                }
+                                else {
+                                    tabela_nutricional_vertical_1.tabelaNutricionalVertical.drawTable(ctx, fabricCanvas, model.impressao.resolucaoDpi, elemento, textBindings);
+                                }
                                 // @ts-ignore
                                 resolve();
                             });
                         },
                         tabelaNutricionalVerticalReduzida: function () {
                             return new Promise(function (resolve) {
-                                tabela_nutricional_vertical_reduzida_1.tabelaNutricionalVerticalReduzida.drawTable(ctx, fabricCanvas, model.impressao.resolucaoDpi, elemento, textBindings);
+                                if (tabela_nutricional_desenho_1.usesTabelaDoEditor(model)) {
+                                    tabela_nutricional_desenho_1.drawNutritionTable(ctx, model.impressao.resolucaoDpi, elemento, textBindings, "tabular", "compact");
+                                }
+                                else {
+                                    tabela_nutricional_vertical_reduzida_1.tabelaNutricionalVerticalReduzida.drawTable(ctx, fabricCanvas, model.impressao.resolucaoDpi, elemento, textBindings);
+                                }
                                 // @ts-ignore
                                 resolve();
                             });
                         },
                         tabelaNutricionalLinear: function () {
                             return new Promise(function (resolve) {
-                                tabela_nutricional_linear_1.tabelaNutricionalLinear.drawTable(ctx, fabricCanvas, model.impressao.resolucaoDpi, elemento, textBindings);
+                                if (tabela_nutricional_desenho_1.usesTabelaDoEditor(model)) {
+                                    tabela_nutricional_desenho_1.drawNutritionTable(ctx, model.impressao.resolucaoDpi, elemento, textBindings, "linear", "compact");
+                                }
+                                else {
+                                    tabela_nutricional_linear_1.tabelaNutricionalLinear.drawTable(ctx, fabricCanvas, model.impressao.resolucaoDpi, elemento, textBindings);
+                                }
                                 // @ts-ignore
                                 resolve();
                             });
