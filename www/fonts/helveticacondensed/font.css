@@ -1,0 +1,16 @@
+@font-face {
+    font-family: 'helvetica-condensed';
+    src: url('./HelveticaCondensed.woff2') format('woff2'),
+    url('./HelveticaCondensed.woff') format('woff'),
+    url('./HelveticaCondensed.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'helvetica-condensed';
+    src: url('./HelveticaCondensed-Bold.woff2') format('woff2'),
+    url('./HelveticaCondensed-Bold.woff') format('woff'),
+    url('./HelveticaCondensed-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}

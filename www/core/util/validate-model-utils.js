@@ -21,6 +21,9 @@ var ValidateModelUtils = /** @class */ (function () {
     };
     ValidateModelUtils.validaAlturaCampoPeso = function (fonte, alerts, index) {
         var intervaloFonte = constants_impressao_1.intervaloTamanhoFonte[fonte.nome];
+        if (!intervaloFonte) {
+            return;
+        }
         var campo = 'desenho.elementos.' + index + '.fonte.alturaMm';
         if (fonte.alturaMm === intervaloFonte.proporcaoTamanhoFonte2.min) {
             alerts.push({ campo: campo, message: "ras4.ui.template.etiqueta.atende_peso_maximo_X_gramas_ou_litros", parametros: { max: 50 }, tipoAlerta: tipo_alerta_1.TipoAlerta.INFORMACAO });
@@ -40,6 +43,9 @@ var ValidateModelUtils = /** @class */ (function () {
     };
     ValidateModelUtils.validaAlturaCampoNutricional = function (fonte, alerts, index) {
         var intervaloFonte = constants_impressao_1.intervaloTamanhoFonte[fonte.nome];
+        if (!intervaloFonte) {
+            return;
+        }
         var campo = "desenho.elementos." + index + ".fonte.alturaMm";
         if (fonte.alturaMm < intervaloFonte.proporcaoTamanhoFonte1.max) {
             alerts.push({ campo: campo, message: "ras4.ui.template.etiqueta.atende_tamanho_minimo_1mm", parametros: { max: 50 }, tipoAlerta: tipo_alerta_1.TipoAlerta.ERRO });

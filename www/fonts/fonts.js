@@ -38,10 +38,34 @@ exports.FONTES = [
         valor: "unispace-bold"
     },
 ];
+exports.FONTES_CODIGO_BARRAS = exports.FONTES.concat([
+    {
+        texto: "OCR-B",
+        valor: "ocr-b"
+    },
+]);
 exports.FONTES_NUTRICIONAL_VERTICAL = [
     {
         texto: "Arial",
         valor: "arial"
     },
+    {
+        texto: "Helvetica",
+        valor: "helvetica"
+    },
 ];
+var FONTES_NUTRICIONAL_CONDENSADAS = [
+    {
+        texto: "Arial Narrow",
+        valor: "arial-narrow"
+    },
+    {
+        texto: "Helvetica Condensed",
+        valor: "helvetica-condensed"
+    },
+];
+exports.FONTES_NUTRICIONAL_VERTICAL_REDUZIDA = exports.FONTES_NUTRICIONAL_VERTICAL.concat(FONTES_NUTRICIONAL_CONDENSADAS);
+exports.FONTES_NUTRICIONAL_LINEAR = exports.FONTES.concat([
+    exports.FONTES_NUTRICIONAL_VERTICAL[1]
+], FONTES_NUTRICIONAL_CONDENSADAS);
 //# sourceMappingURL=fonts.js.map

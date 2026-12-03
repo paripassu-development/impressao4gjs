@@ -1,5 +1,5 @@
 @font-face {
-    font-family: 'arialregular';
+    font-family: 'arial';
     src: url('arial.eot');
     src: url('arial.eot?#iefix') format('embedded-opentype'),
     url('arial.woff2') format('woff2'),
@@ -8,5 +8,12 @@
     url('arial.svg#arialregular') format('svg');
     font-weight: normal;
     font-style: normal;
-
+}
+@font-face {
+    font-family: 'arial';
+    src: url('./Arial-Bold.woff2') format('woff2'),
+    url('./Arial-Bold.woff') format('woff'),
+    url('./Arial-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
 }

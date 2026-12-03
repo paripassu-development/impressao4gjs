@@ -104,6 +104,9 @@ export class ValidateModelUtils {
 
     private static validaAlturaCampoPeso(fonte: any, alerts: any[], index: number) {
         const intervaloFonte = intervaloTamanhoFonte[fonte.nome];
+        if (!intervaloFonte) {
+            return;
+        }
         const campo = 'desenho.elementos.' + index + '.fonte.alturaMm';
         if (fonte.alturaMm === intervaloFonte.proporcaoTamanhoFonte2.min)  {
             alerts.push({campo: campo, message: "ras4.ui.template.etiqueta.atende_peso_maximo_X_gramas_ou_litros", parametros: {max: 50}, tipoAlerta: TipoAlerta.INFORMACAO});
@@ -121,6 +124,9 @@ export class ValidateModelUtils {
 
     private static validaAlturaCampoNutricional(fonte: any, alerts: any[], index: number) {
         const intervaloFonte = intervaloTamanhoFonte[fonte.nome];
+        if (!intervaloFonte) {
+            return;
+        }
         const campo = "desenho.elementos." + index + ".fonte.alturaMm";
         if (fonte.alturaMm < intervaloFonte.proporcaoTamanhoFonte1.max) {
             alerts.push({campo: campo, message: "ras4.ui.template.etiqueta.atende_tamanho_minimo_1mm", parametros: {max: 50}, tipoAlerta: TipoAlerta.ERRO});

@@ -10,3 +10,11 @@
     font-style: normal;
 }
 
+@font-face {
+    font-family: 'Consolas';
+    src: url('./Consolas-Bold.woff2') format('woff2'),
+    url('./Consolas-Bold.woff') format('woff'),
+    url('./Consolas-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}

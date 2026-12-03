@@ -3235,7 +3235,7 @@ var METADADOS_ELEMENTOS = [
                         nome: "ras.ui.4g.etiqueta.configuracao.nome_fonte",
                         descricao: "ras.ui.4g.etiqueta.configuracao.tabela_nutricional.nome_fonte.descricao",
                         tipo: "OPTIONS",
-                        opcoes: fonts_1.FONTES_NUTRICIONAL_VERTICAL,
+                        opcoes: fonts_1.FONTES_NUTRICIONAL_VERTICAL_REDUZIDA,
                         obrigatorio: true,
                         campo: "fonte.nome",
                         padrao: "arial"
@@ -4309,7 +4309,7 @@ var METADADOS_ELEMENTOS = [
                         nome: "ras.ui.4g.etiqueta.configuracao.nome_fonte",
                         descricao: "ras.ui.4g.etiqueta.configuracao.tabela_nutricional.nome_fonte.descricao",
                         tipo: "OPTIONS",
-                        opcoes: fonts_1.FONTES,
+                        opcoes: fonts_1.FONTES_NUTRICIONAL_LINEAR,
                         obrigatorio: true,
                         campo: "fonte.nome",
                         padrao: "arial"
@@ -6512,7 +6512,7 @@ var METADADOS_ELEMENTOS = [
                         nome: "ras.ui.4g.etiqueta.configuracao.nome_fonte",
                         descricao: "ras.ui.4g.etiqueta.configuracao.codigo_barras.nome_fonte.descricao",
                         tipo: "OPTIONS",
-                        opcoes: fonts_1.FONTES,
+                        opcoes: fonts_1.FONTES_CODIGO_BARRAS,
                         obrigatorio: true,
                         campo: "fonte.nome",
                         padrao: "consolas"
