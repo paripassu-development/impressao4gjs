@@ -1,5 +1,6 @@
 "use strict";
 exports.__esModule = true;
+var contorno_do_texto_1 = require("./contorno-do-texto");
 var fabric_1 = require("fabric");
 var _ = require("lodash");
 var default_1 = require("../../default");
@@ -8,7 +9,7 @@ var TextAlign = {
     LEFT: "left",
     RIGHT: "right",
     CENTER: "center",
-    JUSTIFY: "justify"
+    JUSTIFY: "justify",
 };
 exports.TextAlign = TextAlign;
 var splitLines = function (texto, caracteresPorLinha) {
@@ -139,7 +140,7 @@ function resolveCharStyles(text, markersConfig) {
     }, {});
     return {
         text: finalText,
-        styles: { 0: lineStyle }
+        styles: { 0: lineStyle },
     };
 }
 var strokeAlignedText = function (ctx, fabricCanvas, larguraMaxima, text, xMm, yMm, mm, textAlign, degrees) {
@@ -158,7 +159,7 @@ var strokeAlignedText = function (ctx, fabricCanvas, larguraMaxima, text, xMm, y
         writeFabricText(fabricCanvas, ctx, text, x, yMm, larguraMaxima, mm, { degrees: degrees });
     }
     else {
-        ctx.strokeText(text, mm(x), mm(yMm), mm(larguraMaxima));
+        contorno_do_texto_1.strokeTextIfContorno(ctx, text, mm(x), mm(yMm), mm(larguraMaxima));
         ctx.fillText(text, mm(x), mm(yMm), mm(larguraMaxima));
     }
 };
@@ -180,12 +181,12 @@ var writeFabricText = function (fabricCanvas, ctx, text, xMm, yMm, larguraMaxima
         ? {
             weight: fontProperties[1],
             size: Number((fontProperties[2] || "").replace("px", "")),
-            name: fontProperties[3]
+            name: fontProperties[3],
         }
         : {
             weight: "",
             size: 0,
-            name: ""
+            name: "",
         };
     var textAlign = ctx.textAlign;
     var maxTextWidth = larguraMaximaPx;
@@ -239,9 +240,9 @@ var writeFabricText = function (fabricCanvas, ctx, text, xMm, yMm, larguraMaxima
         fontWeight: isBoldFont(font.name) ? 'bold' : font.weight || "normal",
         fontFamily: font.name,
         fontSize: font.size,
-        strokeWidth: ctx.lineWidth,
+        strokeWidth: contorno_do_texto_1.readStrokeWidthOfContorno(ctx),
         styles: subrangeStyles.styles,
-        backgroundColor: background
+        backgroundColor: background,
     });
     var textWidth = fabricText.measureLine(0).width;
     var scaleFactorX = maxTextWidth / textWidth;

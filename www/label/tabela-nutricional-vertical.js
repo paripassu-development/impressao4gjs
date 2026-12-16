@@ -36,6 +36,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
 };
 var _this = this;
 exports.__esModule = true;
+var contorno_do_texto_1 = require("../core/util/contorno-do-texto");
 var constants_impressao_1 = require("../core/constants/constants-impressao");
 var conversor_utils_1 = require("../core/util/conversor-utils");
 var param_utils_1 = require("../core/util/param-utils");
@@ -73,7 +74,7 @@ var drawTable = function (ctx, fabricCanvas, dpi, model, textBindings) { return 
                 ctx.rotate(degrees * Math.PI / 180);
                 ctx.fillStyle = default_1.BLACK;
                 ctx.strokeStyle = default_1.BLACK;
-                ctx.lineWidth = model.fonte.forcaContorno || 0;
+                contorno_do_texto_1.applyForcaContorno(ctx, model.fonte.forcaContorno);
                 larguraMaxima = model.dimensoes.larguraMaximaMm;
                 yMm = model.posicao.yMm;
                 alturaLinhaMm = model.fonte.alturaMm * 1.2;
@@ -106,13 +107,13 @@ var drawTable = function (ctx, fabricCanvas, dpi, model, textBindings) { return 
                         id: 0,
                         titulo: "Porções por embalagem: ",
                         value: model.informacoesNutricionais.textoQuantidadeEmbalagem,
-                        caseira: ""
+                        caseira: "",
                     },
                     {
                         id: 1,
                         titulo: "Porção: ",
                         value: model.informacoesNutricionais.textoQuantidadePorPorcao,
-                        caseira: model.informacoesNutricionais.textoPorcaoCaseira
+                        caseira: model.informacoesNutricionais.textoPorcaoCaseira,
                     },
                 ].map(function (infos) {
                     var textoPorcao = param_utils_1.fillTemplate(infos.value, textBindings);
@@ -144,17 +145,17 @@ var drawTable = function (ctx, fabricCanvas, dpi, model, textBindings) { return 
                     // @ts-ignore
                     id: 1,
                     value: porcao100Tratada,
-                    xMm: posicaoX100g
+                    xMm: posicaoX100g,
                 };
                 cabecalhoPorcaoX = {
                     id: 2,
                     value: porcaoXTratada,
-                    xMm: posicaoX000g
+                    xMm: posicaoX000g,
                 };
                 cabecalhoValorDiario = {
                     id: 3,
                     value: param_utils_1.getOrDefault(model.informacoesNutricionais, "textoAbreviadoValorDiario"),
-                    xMm: posicaoXValorDiario
+                    xMm: posicaoXValorDiario,
                 };
                 textoCabecalhoMedidas = [];
                 if (!TABELA_SIMPLIFICADA) {
@@ -206,7 +207,7 @@ var drawTable = function (ctx, fabricCanvas, dpi, model, textBindings) { return 
                                     text_utils_1.writeFabricText(fabricCanvas, ctx, nomeNutriente, obj.xMm, yMm, larguraMaxima, mm, { degrees: degrees });
                                 }
                                 else {
-                                    ctx.strokeText(nomeNutriente, mm(obj.xMm), mm(yMm), mm(model.dimensoes.larguraMaximaMm));
+                                    contorno_do_texto_1.strokeTextIfContorno(ctx, nomeNutriente, mm(obj.xMm), mm(yMm), mm(model.dimensoes.larguraMaximaMm));
                                 }
                                 text_utils_1.strokeAlignedText(ctx, fabricCanvas, larguraMaxima, param_utils_1.fillTemplate(obj.id, textBindings), obj.xMm, yMm, mm, text_utils_1.TextAlign.RIGHT, degrees);
                                 yMm += lineStrokeGap;
@@ -238,7 +239,7 @@ var drawTable = function (ctx, fabricCanvas, dpi, model, textBindings) { return 
                                 text_utils_1.writeFabricText(fabricCanvas, ctx, tabela_nutricional_utils_1.montaRotuloDinamicoUnidadePorcaoTabelaVertical(nutriente.rotulo, porcaoNutricional), model.posicao.xMm, yMm, larguraMaxima, mm, { degrees: degrees });
                             }
                             else {
-                                ctx.strokeText(tabela_nutricional_utils_1.montaRotuloDinamicoUnidadePorcaoTabelaVertical(nutriente.rotulo, porcaoNutricional), mm(model.posicao.xMm + default_1.ESPACAMENTO_CONTORNO_TABELA_EM_PT), mm(yMmTextoRotulo), mm(model.dimensoes.larguraMaximaMm));
+                                contorno_do_texto_1.strokeTextIfContorno(ctx, tabela_nutricional_utils_1.montaRotuloDinamicoUnidadePorcaoTabelaVertical(nutriente.rotulo, porcaoNutricional), mm(model.posicao.xMm + default_1.ESPACAMENTO_CONTORNO_TABELA_EM_PT), mm(yMmTextoRotulo), mm(model.dimensoes.larguraMaximaMm));
                             }
                             if (TABELA_SIMPLIFICADA === false) {
                                 text_utils_1.strokeAlignedText(ctx, fabricCanvas, larguraMaxima, nutriente.qt100, tabela_nutricional_utils_1.calcularPosicaoCentralizadaTabelaNutricional("v2Normal", "qt100", posicaoX100g, nutriente.qt100), yMmValores, mm, text_utils_1.TextAlign.RIGHT, degrees);
@@ -267,7 +268,7 @@ var drawTable = function (ctx, fabricCanvas, dpi, model, textBindings) { return 
                                 text_utils_1.writeFabricText(fabricCanvas, ctx, parametro.rotulo, model.posicao.xMm, yMm, larguraMaxima, mm, { degrees: degrees });
                             }
                             else {
-                                ctx.strokeText(parametro.rotulo, mm(model.posicao.xMm + default_1.ESPACAMENTO_CONTORNO_TABELA_EM_PT), mm(yMmTextoRotulo), mm(model.dimensoes.larguraMaximaMm));
+                                contorno_do_texto_1.strokeTextIfContorno(ctx, parametro.rotulo, mm(model.posicao.xMm + default_1.ESPACAMENTO_CONTORNO_TABELA_EM_PT), mm(yMmTextoRotulo), mm(model.dimensoes.larguraMaximaMm));
                             }
                             if (TABELA_SIMPLIFICADA === false) {
                                 text_utils_1.strokeAlignedText(ctx, fabricCanvas, larguraMaxima, parametro.qt100, tabela_nutricional_utils_1.calcularPosicaoCentralizadaTabelaNutricional("v2Normal", "qt100", posicaoX100g, parametro.qt100), yMmValores, mm, text_utils_1.TextAlign.RIGHT, degrees);
@@ -320,11 +321,11 @@ var drawTable = function (ctx, fabricCanvas, dpi, model, textBindings) { return 
                 informacoesAdicionais = [
                     {
                         id: "linhasInformacoesPercentual",
-                        value: text_utils_1.splitLines(model.informacoesAdicionais.texto, model.informacoesAdicionais.caracteresPorLinha)
+                        value: text_utils_1.splitLines(model.informacoesAdicionais.texto, model.informacoesAdicionais.caracteresPorLinha),
                     },
                     {
                         id: "linhasInformacaoAlimentoProntoParaConsumo",
-                        value: text_utils_1.splitLines(model.informacoesAdicionais.textoAlimentoProntoParaConsumo, model.informacoesAdicionais.caracteresPorLinha)
+                        value: text_utils_1.splitLines(model.informacoesAdicionais.textoAlimentoProntoParaConsumo, model.informacoesAdicionais.caracteresPorLinha),
                     },
                 ].map(function (info) {
                     if (!tabela_nutricional_utils_1.alimentoProntoParaConsumo(textBindings) && info.id === "linhasInformacaoAlimentoProntoParaConsumo") {
@@ -354,7 +355,7 @@ var desenharLinha = function (ctx, model, yMm, mm, espessuraLinha) {
     ctx.lineWidth = conversor_utils_1.converterPtParaPX(espessuraLinha);
     // x, y, largura e altura
     ctx.strokeRect(mm(model.posicao.xMm + 0.5), mm(yMm), mm(model.dimensoes.larguraMaximaMm - 1), 1);
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    contorno_do_texto_1.applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 var desenharLinhaContornoHorizontal = function (ctx, model, yMm, mm) {
     var espacoDireitaEEsquerda = 2;
@@ -365,28 +366,28 @@ var desenharLinhaContornoHorizontal = function (ctx, model, yMm, mm) {
     // x, y, largura e altura
     ctx.strokeRect(mm(model.posicao.xMm - espacoMargemInterna), // Começa antes da linha da tabela
     mm(yMm), mm(tamanhoLinhaContornoTotalMM), 1);
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    contorno_do_texto_1.applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 var desenharLinhaContornoVerticalDireita = function (ctx, model, yMm, xMm, mm, alturaLinhaVertical) {
     ctx.textAlign = text_utils_1.TextAlign.LEFT;
     ctx.lineWidth = conversor_utils_1.converterPtParaPX(default_1.ESPESSURA_LINHA_CONTORNO_EM_PT);
     // x, y, largura e altura
     ctx.strokeRect(mm((xMm + (model.dimensoes.larguraMaximaMm - default_1.TAMANHO_FONTE_PADRAO_INFORMACOES_EM_PT))), mm(yMm) - (model.fonte.alturaMm * default_1.TAMANHO_FONTE_PADRAO_TITULO_EM_PT), 1, mm(alturaLinhaVertical));
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    contorno_do_texto_1.applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 var desenharLinhaContornoVerticalEsquerda = function (ctx, model, yMm, xMm, mm, alturaLinhaVertical) {
     ctx.textAlign = text_utils_1.TextAlign.LEFT;
     ctx.lineWidth = conversor_utils_1.converterPtParaPX(default_1.ESPESSURA_LINHA_CONTORNO_EM_PT);
     // x, y, largura e altura
     ctx.strokeRect(mm(xMm), mm(yMm) - (model.fonte.alturaMm - alturaLinhaVertical), 1, mm(alturaLinhaVertical));
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    contorno_do_texto_1.applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 var desenharLinhaVertical = function (ctx, model, yMm, xMm, mm, alturaLinhaVertical) {
     ctx.textAlign = text_utils_1.TextAlign.LEFT;
     ctx.lineWidth = conversor_utils_1.converterPtParaPX(default_1.ESPESSURA_LINHA_CONTORNO_EM_PT);
     // x, y, largura e altura
     ctx.strokeRect(mm((xMm + (model.dimensoes.larguraMaximaMm - default_1.TAMANHO_FONTE_PADRAO_INFORMACOES_EM_PT))), mm(yMm) - (model.fonte.alturaMm * default_1.TAMANHO_FONTE_PADRAO_INFORMACOES_EM_PT), 1, mm(alturaLinhaVertical));
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    contorno_do_texto_1.applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 var calcularDiferencaDpiLarguraMaximaMm = function (dpi, larguraMm) {
     var mm = mm_1.mmPartial(dpi);
