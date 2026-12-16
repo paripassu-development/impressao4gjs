@@ -81,7 +81,7 @@ var createBarraOrigemRastreada = function (id, options) {
     contorno_do_texto_1.applyForcaContorno(ctx, options.forcaContorno);
     var posicaoX = 68;
     var posicaoY = 24;
-    contorno_do_texto_1.strokeTextIfContorno(ctx, textoBarra, posicaoX, posicaoY, 400);
+    contorno_do_texto_1.strokeTextWithContorno(ctx, textoBarra, posicaoX, posicaoY, 400);
     ctx.fillText(textoBarra, posicaoX, posicaoY, 400);
     return document.getElementById(nomeElementoCanvas);
 };

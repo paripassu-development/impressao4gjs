@@ -1,4 +1,4 @@
-import {applyForcaContorno, strokeTextIfContorno} from "../core/util/contorno-do-texto";
+import {applyForcaContorno, strokeTextWithContorno} from "../core/util/contorno-do-texto";
 import {Canvas} from "fabric/fabric-impl";
 import * as Mustache from "mustache";
 import {
@@ -84,7 +84,7 @@ const drawText = (ctx: CanvasRenderingContext2D, fabricCanvas: Canvas, dpi: numb
             if (!!fabricCanvas) {
                 writeFabricText(fabricCanvas, ctx, renderedText, model.posicao.xMm, model.posicao.yMm, model.dimensoes.larguraMaximaMm, mm, {degrees});
             } else {
-                strokeTextIfContorno(ctx, renderedText, mm(model.posicao.xMm), mm(model.posicao.yMm), mm(model.dimensoes.larguraMaximaMm));
+                strokeTextWithContorno(ctx, renderedText, mm(model.posicao.xMm), mm(model.posicao.yMm), mm(model.dimensoes.larguraMaximaMm));
                 ctx.fillText(renderedText, mm(model.posicao.xMm), mm(model.posicao.yMm), mm(model.dimensoes.larguraMaximaMm));
             }
         }

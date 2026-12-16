@@ -1,19 +1,13 @@
-const contornoActiveByContext = new WeakMap<CanvasRenderingContext2D, boolean>();
+const DEFAULT_FORCA_CONTORNO_PX = 0.6;
+
+const resolveForcaContorno = (forcaContorno?: number): number =>
+    typeof forcaContorno === "number" && forcaContorno > 0 ? forcaContorno : DEFAULT_FORCA_CONTORNO_PX;
 
 const applyForcaContorno = (ctx: CanvasRenderingContext2D, forcaContorno?: number) => {
-    const active = typeof forcaContorno === "number" && forcaContorno > 0;
-    contornoActiveByContext.set(ctx, active);
-    if (active) {
-        ctx.lineWidth = forcaContorno as number;
-    }
+    ctx.lineWidth = resolveForcaContorno(forcaContorno);
 };
 
-const isContornoActive = (ctx: CanvasRenderingContext2D): boolean => contornoActiveByContext.get(ctx) === true;
-
-const strokeTextIfContorno = (ctx: CanvasRenderingContext2D, text: string, x: number, y: number, maxWidth?: number) => {
-    if (!isContornoActive(ctx)) {
-        return;
-    }
+const strokeTextWithContorno = (ctx: CanvasRenderingContext2D, text: string, x: number, y: number, maxWidth?: number) => {
     if (maxWidth === undefined) {
         ctx.strokeText(text, x, y);
     } else {
@@ -21,6 +15,6 @@ const strokeTextIfContorno = (ctx: CanvasRenderingContext2D, text: string, x: nu
     }
 };
 
-const readStrokeWidthOfContorno = (ctx: CanvasRenderingContext2D): number => isContornoActive(ctx) ? ctx.lineWidth : 0;
+const readStrokeWidthOfContorno = (ctx: CanvasRenderingContext2D): number => ctx.lineWidth;
 
-export {applyForcaContorno, isContornoActive, strokeTextIfContorno, readStrokeWidthOfContorno};
+export {DEFAULT_FORCA_CONTORNO_PX, applyForcaContorno, resolveForcaContorno, strokeTextWithContorno, readStrokeWidthOfContorno};

@@ -199,7 +199,7 @@ var drawTable = function (ctx, fabricCanvas, dpi, model, textBindings) { return 
                                     text_utils_1.writeFabricText(fabricCanvas, ctx, nomeNutriente, obj.xMm, yMm, larguraMaxima, mm, { degrees: degrees });
                                 }
                                 else {
-                                    contorno_do_texto_1.strokeTextIfContorno(ctx, nomeNutriente, mm(obj.xMm), mm(yMm), mm(model.dimensoes.larguraMaximaMm));
+                                    contorno_do_texto_1.strokeTextWithContorno(ctx, nomeNutriente, mm(obj.xMm), mm(yMm), mm(model.dimensoes.larguraMaximaMm));
                                 }
                                 text_utils_1.strokeAlignedText(ctx, fabricCanvas, larguraMaxima, param_utils_1.fillTemplate(obj.id, textBindings), obj.xMm, yMm, mm, text_utils_1.TextAlign.RIGHT, degrees);
                                 yMm += lineStrokeGap;
@@ -231,7 +231,7 @@ var drawTable = function (ctx, fabricCanvas, dpi, model, textBindings) { return 
                                 text_utils_1.writeFabricText(fabricCanvas, ctx, tabela_nutricional_utils_1.montaRotuloDinamicoUnidadePorcaoTabelaVertical(nutriente.rotulo, porcaoNutricional), model.posicao.xMm, yMm, larguraMaxima, mm, { degrees: degrees });
                             }
                             else {
-                                contorno_do_texto_1.strokeTextIfContorno(ctx, tabela_nutricional_utils_1.montaRotuloDinamicoUnidadePorcaoTabelaVertical(nutriente.rotulo, porcaoNutricional), mm(model.posicao.xMm + default_1.ESPACAMENTO_CONTORNO_TABELA_EM_PT), mm(yMmTextoRotulo), mm(model.dimensoes.larguraMaximaMm));
+                                contorno_do_texto_1.strokeTextWithContorno(ctx, tabela_nutricional_utils_1.montaRotuloDinamicoUnidadePorcaoTabelaVertical(nutriente.rotulo, porcaoNutricional), mm(model.posicao.xMm + default_1.ESPACAMENTO_CONTORNO_TABELA_EM_PT), mm(yMmTextoRotulo), mm(model.dimensoes.larguraMaximaMm));
                             }
                             if (TABELA_SIMPLIFICADA === false) {
                                 text_utils_1.strokeAlignedText(ctx, fabricCanvas, larguraMaxima, nutriente.qt100, tabela_nutricional_utils_1.calcularPosicaoCentralizadaTabelaNutricional("v2Reduzida", "qt100", posicaoX100g, nutriente.qt100), yMmValores, mm, text_utils_1.TextAlign.RIGHT, degrees);
@@ -264,7 +264,7 @@ var drawTable = function (ctx, fabricCanvas, dpi, model, textBindings) { return 
                                 text_utils_1.writeFabricText(fabricCanvas, ctx, parametro.rotulo, model.posicao.xMm, yMm, larguraMaxima, mm, { degrees: degrees });
                             }
                             else {
-                                contorno_do_texto_1.strokeTextIfContorno(ctx, parametro.rotulo, mm(model.posicao.xMm + default_1.ESPACAMENTO_CONTORNO_TABELA_EM_PT), mm(yMmTextoRotulo), mm(model.dimensoes.larguraMaximaMm));
+                                contorno_do_texto_1.strokeTextWithContorno(ctx, parametro.rotulo, mm(model.posicao.xMm + default_1.ESPACAMENTO_CONTORNO_TABELA_EM_PT), mm(yMmTextoRotulo), mm(model.dimensoes.larguraMaximaMm));
                             }
                             if (TABELA_SIMPLIFICADA === false) {
                                 text_utils_1.strokeAlignedText(ctx, fabricCanvas, larguraMaxima, parametro.qt100, tabela_nutricional_utils_1.calcularPosicaoCentralizadaTabelaNutricional("v2Reduzida", "qt100", posicaoX100g, parametro.qt100), yMmValores, mm, text_utils_1.TextAlign.RIGHT, degrees);

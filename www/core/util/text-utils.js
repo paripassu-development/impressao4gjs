@@ -159,7 +159,7 @@ var strokeAlignedText = function (ctx, fabricCanvas, larguraMaxima, text, xMm, y
         writeFabricText(fabricCanvas, ctx, text, x, yMm, larguraMaxima, mm, { degrees: degrees });
     }
     else {
-        contorno_do_texto_1.strokeTextIfContorno(ctx, text, mm(x), mm(yMm), mm(larguraMaxima));
+        contorno_do_texto_1.strokeTextWithContorno(ctx, text, mm(x), mm(yMm), mm(larguraMaxima));
         ctx.fillText(text, mm(x), mm(yMm), mm(larguraMaxima));
     }
 };

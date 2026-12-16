@@ -1,4 +1,4 @@
-import {applyForcaContorno, readStrokeWidthOfContorno, strokeTextIfContorno} from "../../core/util/contorno-do-texto";
+import {applyForcaContorno, readStrokeWidthOfContorno} from "../../core/util/contorno-do-texto";
 import {text} from "../../label/text";
 
 const DPI = 203;
@@ -45,40 +45,38 @@ function buildTextModel(fonte: { forcaContorno?: number }) {
 }
 
 describe("contorno do texto", () => {
-    it("sem forcaContorno o texto sai sem contorno nenhum, em vez do 1 px que o canvas usaria", () => {
+    it("sem forcaContorno o texto sai com o contorno padrao de 0,6, e nao com o 1 px que o canvas usaria", () => {
         const {ctx, strokeCalls} = buildFakeContext();
 
         text.drawText(ctx, undefined as any, DPI, buildTextModel({}), {});
 
-        expect(strokeCalls).toEqual([]);
-    });
-
-    it("com forcaContorno 0,6 o contorno sai com 0,6", () => {
-        const {ctx, strokeCalls} = buildFakeContext();
-
-        text.drawText(ctx, undefined as any, DPI, buildTextModel({forcaContorno: 0.6}), {});
-
         expect(strokeCalls).toEqual([{lineWidth: 0.6, text: "Data da embalagem"}]);
     });
 
-    it("forcaContorno zero vale como desligado, mesmo depois de um item com contorno", () => {
+    it("com forcaContorno 1, que e o Contornado, o contorno sai com 1", () => {
         const {ctx, strokeCalls} = buildFakeContext();
 
-        applyForcaContorno(ctx, 0.8);
-        strokeTextIfContorno(ctx, "com contorno", 0, 0);
-        applyForcaContorno(ctx, 0);
-        strokeTextIfContorno(ctx, "sem contorno", 0, 0);
+        text.drawText(ctx, undefined as any, DPI, buildTextModel({forcaContorno: 1}), {});
 
-        expect(strokeCalls.map((call) => call.text)).toEqual(["com contorno"]);
+        expect(strokeCalls).toEqual([{lineWidth: 1, text: "Data da embalagem"}]);
     });
 
-    it("o texto do fabric recebe espessura zero quando o contorno esta desligado", () => {
+    it("forcaContorno zero vale como o padrao, mesmo depois de um item com contorno mais grosso", () => {
+        const {ctx} = buildFakeContext();
+
+        applyForcaContorno(ctx, 1.5);
+        applyForcaContorno(ctx, 0);
+
+        expect(ctx.lineWidth).toBe(0.6);
+    });
+
+    it("o texto do fabric recebe a mesma espessura do contorno", () => {
         const {ctx} = buildFakeContext();
 
         applyForcaContorno(ctx, undefined);
-        expect(readStrokeWidthOfContorno(ctx)).toBe(0);
-
-        applyForcaContorno(ctx, 0.6);
         expect(readStrokeWidthOfContorno(ctx)).toBe(0.6);
+
+        applyForcaContorno(ctx, 1);
+        expect(readStrokeWidthOfContorno(ctx)).toBe(1);
     });
 });

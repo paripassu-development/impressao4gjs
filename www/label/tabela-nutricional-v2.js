@@ -74,7 +74,7 @@ var drawTable = function (ctx, fabricCanvas, dpi, model, textBindings) {
                     text_utils_1.writeFabricText(fabricCanvas, ctx, nomeNutriente, model.posicao.xMm, yMm, larguraMaxima, mm, { degrees: degrees });
                 }
                 else {
-                    contorno_do_texto_1.strokeTextIfContorno(ctx, nomeNutriente, mm(model.posicao.xMm), mm(yMm), mm(model.dimensoes.larguraMaximaMm));
+                    contorno_do_texto_1.strokeTextWithContorno(ctx, nomeNutriente, mm(model.posicao.xMm), mm(yMm), mm(model.dimensoes.larguraMaximaMm));
                 }
                 text_utils_1.strokeAlignedText(ctx, fabricCanvas, larguraMaxima, param_utils_1.fillTemplate(informacoesNutriente.qt100, textBindings), model.posicao.xMm - (alturaLinhaMm * 7), yMm, mm, text_utils_1.TextAlign.RIGHT, degrees);
                 text_utils_1.strokeAlignedText(ctx, fabricCanvas, larguraMaxima, param_utils_1.fillTemplate(informacoesNutriente.qtPorcao, textBindings), model.posicao.xMm - (alturaLinhaMm * 3.5), yMm, mm, text_utils_1.TextAlign.RIGHT, degrees);
@@ -95,7 +95,7 @@ var drawTable = function (ctx, fabricCanvas, dpi, model, textBindings) {
                     text_utils_1.writeFabricText(fabricCanvas, ctx, parametro.rotulo, model.posicao.xMm, yMm, larguraMaxima, mm, { degrees: degrees });
                 }
                 else {
-                    contorno_do_texto_1.strokeTextIfContorno(ctx, parametro.rotulo, mm(model.posicao.xMm), mm(yMm), mm(model.dimensoes.larguraMaximaMm));
+                    contorno_do_texto_1.strokeTextWithContorno(ctx, parametro.rotulo, mm(model.posicao.xMm), mm(yMm), mm(model.dimensoes.larguraMaximaMm));
                 }
                 text_utils_1.strokeAlignedText(ctx, fabricCanvas, larguraMaxima, parametro.qt100, model.posicao.xMm - (alturaLinhaMm * 7), yMm, mm, text_utils_1.TextAlign.RIGHT, degrees);
                 text_utils_1.strokeAlignedText(ctx, fabricCanvas, larguraMaxima, parametro.qtPorcao, model.posicao.xMm - (alturaLinhaMm * 3.5), yMm, mm, text_utils_1.TextAlign.RIGHT, degrees);
@@ -112,7 +112,7 @@ var drawTable = function (ctx, fabricCanvas, dpi, model, textBindings) {
                     text_utils_1.writeFabricText(fabricCanvas, ctx, parametro.rotulo, model.posicao.xMm, yMm, larguraMaxima, mm, { degrees: degrees });
                 }
                 else {
-                    contorno_do_texto_1.strokeTextIfContorno(ctx, parametro.rotulo, mm(model.posicao.xMm), mm(yMm), mm(model.dimensoes.larguraMaximaMm));
+                    contorno_do_texto_1.strokeTextWithContorno(ctx, parametro.rotulo, mm(model.posicao.xMm), mm(yMm), mm(model.dimensoes.larguraMaximaMm));
                 }
                 text_utils_1.strokeAlignedText(ctx, fabricCanvas, larguraMaxima, parametro.qt100, model.posicao.xMm - (alturaLinhaMm * 7), yMm, mm, text_utils_1.TextAlign.RIGHT, degrees);
                 text_utils_1.strokeAlignedText(ctx, fabricCanvas, larguraMaxima, parametro.qtPorcao, model.posicao.xMm - (alturaLinhaMm * 3.5), yMm, mm, text_utils_1.TextAlign.RIGHT, degrees);

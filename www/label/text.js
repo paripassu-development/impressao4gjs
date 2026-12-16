@@ -43,7 +43,7 @@ var drawText = function (ctx, fabricCanvas, dpi, model, textBindings) {
                 text_utils_1.writeFabricText(fabricCanvas, ctx, renderedText, model.posicao.xMm, model.posicao.yMm, model.dimensoes.larguraMaximaMm, mm_2, { degrees: degrees_1 });
             }
             else {
-                contorno_do_texto_1.strokeTextIfContorno(ctx, renderedText, mm_2(model.posicao.xMm), mm_2(model.posicao.yMm), mm_2(model.dimensoes.larguraMaximaMm));
+                contorno_do_texto_1.strokeTextWithContorno(ctx, renderedText, mm_2(model.posicao.xMm), mm_2(model.posicao.yMm), mm_2(model.dimensoes.larguraMaximaMm));
                 ctx.fillText(renderedText, mm_2(model.posicao.xMm), mm_2(model.posicao.yMm), mm_2(model.dimensoes.larguraMaximaMm));
             }
         }
