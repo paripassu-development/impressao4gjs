@@ -2,6 +2,15 @@
 
 > Todas as alterações em novas versões do projeto serão documentadas neste arquivo.
 
+## [v2.4.0](https://github.com/paripassu-development/impressao4gjs/compare/2.3.1...2.4.0) (17/12/2026)
+
+### Adicionado
+* ([GROW-57](https://paripassu.atlassian.net/browse/GROW-57)): Fontes Helvetica, Arial Narrow, Helvetica Condensed e OCR-B, com negrito próprio na Arial e na Consolas. A face Arial passa a atender por `arial` (antes `arialregular`, e o `arial` gravado na etiqueta caía na Arial do sistema).
+* ([GROW-57](https://paripassu.atlassian.net/browse/GROW-57)): Tabelas nutricionais vertical, vertical reduzida e linear desenhadas como no editor de etiquetas do 5G (letra cheia, réguas no lugar e textos fixos da RDC 429), só quando a etiqueta traz `etiqueta.desenhoDaTabelaNutricional = "editor"`. Sem essa marca, o desenho antigo segue igual.
+
+### Alterado
+* ([GROW-57](https://paripassu.atlassian.net/browse/GROW-57)): Texto sem `fonte.forcaContorno` (ou com 0) passa a sair com 0,6 px de contorno. Antes o `ctx.lineWidth = 0` era ignorado pelo canvas e o texto herdava 1 px, ou a espessura da borda desenhada antes. Valores gravados maiores que 0 continuam iguais. A regra fica em `www/core/util/contorno-do-texto.ts`.
+
 ## [v2.3.1](https://github.com/paripassu-development/impressao4gjs/compare/2.3.0...2.3.1) (24/11/2026)
 
 ### Corrigido
