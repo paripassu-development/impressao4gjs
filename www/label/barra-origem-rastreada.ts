@@ -1,3 +1,4 @@
+import {applyForcaContorno, strokeTextWithContorno} from "../core/util/contorno-do-texto";
 import {barraOrigemRastreadaConstants} from "../core/constants/constants-impressao";
 import {canvasUtils} from "../core/util/canvas-utils";
 import {DrawUtils} from "../core/util/draw-utils";
@@ -121,10 +122,10 @@ const createBarraOrigemRastreada = (id: string, options: ICreateBarraOrigemRastr
     ctx.strokeStyle = corPreta;
     const tamanhoFonteTexto = 26;
     ctx.font = `${options.negrito ? "bold" : ""} ${tamanhoFonteTexto}px ${options.nomeFonte}`;
-    ctx.lineWidth = options.forcaContorno || 0;
+    applyForcaContorno(ctx, options.forcaContorno);
     const posicaoX = 68;
     const posicaoY = 24;
-    ctx.strokeText(textoBarra, posicaoX, posicaoY, 400);
+    strokeTextWithContorno(ctx, textoBarra, posicaoX, posicaoY, 400);
     ctx.fillText(textoBarra, posicaoX, posicaoY, 400);
     return document.getElementById(nomeElementoCanvas) as HTMLCanvasElement;
 };

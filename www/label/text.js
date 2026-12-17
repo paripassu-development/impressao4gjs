@@ -1,5 +1,6 @@
 "use strict";
 exports.__esModule = true;
+var contorno_do_texto_1 = require("../core/util/contorno-do-texto");
 var Mustache = require("mustache");
 var text_utils_1 = require("../core/util/text-utils");
 var mm_1 = require("./mm");
@@ -18,7 +19,7 @@ var drawText = function (ctx, fabricCanvas, dpi, model, textBindings) {
             renderedText = textFunctions[model.fn](renderedText);
         }
         renderedText = text_utils_1.ocultaCampoTextoComBaseNoValor(renderedText);
-        ctx.lineWidth = model.fonte.forcaContorno || 0;
+        contorno_do_texto_1.applyForcaContorno(ctx, model.fonte.forcaContorno);
         if (!!model.multiplasLinhas) {
             var yMm_1 = model.posicao.yMm;
             var alturaLinhaMm_1 = model.fonte.alturaMm;
@@ -42,7 +43,7 @@ var drawText = function (ctx, fabricCanvas, dpi, model, textBindings) {
                 text_utils_1.writeFabricText(fabricCanvas, ctx, renderedText, model.posicao.xMm, model.posicao.yMm, model.dimensoes.larguraMaximaMm, mm_2, { degrees: degrees_1 });
             }
             else {
-                ctx.strokeText(renderedText, mm_2(model.posicao.xMm), mm_2(model.posicao.yMm), mm_2(model.dimensoes.larguraMaximaMm));
+                contorno_do_texto_1.strokeTextWithContorno(ctx, renderedText, mm_2(model.posicao.xMm), mm_2(model.posicao.yMm), mm_2(model.dimensoes.larguraMaximaMm));
                 ctx.fillText(renderedText, mm_2(model.posicao.xMm), mm_2(model.posicao.yMm), mm_2(model.dimensoes.larguraMaximaMm));
             }
         }
@@ -74,7 +75,7 @@ var indexLastVariable = function (valor) {
 var textFunctions = {
     "caixaAlta": function (text) {
         return text.toUpperCase();
-    }
+    },
 };
 var ALTURA_MINIMA_FONT_MM = 1.2;
 exports.text = { drawText: drawText };

@@ -1,3 +1,4 @@
+import {strokeTextWithContorno, readStrokeWidthOfContorno} from "./contorno-do-texto";
 import {fabric} from "fabric";
 import {
     Canvas,
@@ -191,7 +192,7 @@ const strokeAlignedText = (ctx: CanvasRenderingContext2D, fabricCanvas: fabric.C
     if (!!fabricCanvas) {
         writeFabricText(fabricCanvas, ctx, text, x, yMm, larguraMaxima, mm, {degrees});
     } else {
-        ctx.strokeText(text, mm(x), mm(yMm), mm(larguraMaxima));
+        strokeTextWithContorno(ctx, text, mm(x), mm(yMm), mm(larguraMaxima));
         ctx.fillText(text, mm(x), mm(yMm), mm(larguraMaxima));
     }
 };
@@ -274,7 +275,7 @@ const writeFabricText = (fabricCanvas: Canvas, ctx: CanvasRenderingContext2D, te
         fontWeight: isBoldFont(font.name) ? 'bold' : font.weight || "normal",
         fontFamily: font.name,
         fontSize: font.size,
-        strokeWidth: ctx.lineWidth,
+        strokeWidth: readStrokeWidthOfContorno(ctx),
         styles: subrangeStyles.styles,
         backgroundColor: background,
     });

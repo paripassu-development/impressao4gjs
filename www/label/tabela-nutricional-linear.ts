@@ -1,3 +1,4 @@
+import {applyForcaContorno} from "../core/util/contorno-do-texto";
 import {fabric} from "fabric";
 import {
     calculaTamanhoFonteByAlturaMMEFontePadraoPT,
@@ -120,7 +121,7 @@ const drawTable = (ctx: CanvasRenderingContext2D, fabricCanvas: fabric.Canvas, d
     ctx.rotate(degrees * Math.PI / 180);
     ctx.fillStyle = BLACK;
     ctx.strokeStyle = BLACK;
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    applyForcaContorno(ctx, model.fonte.forcaContorno);
     const larguraMaxima = model.dimensoes.larguraMaximaMm;
     let yMm = model.posicao.yMm;
     const alturaLinhaMm = model.fonte.alturaMm * 1.46;
@@ -567,7 +568,7 @@ const desenharLinha = (ctx: CanvasRenderingContext2D, model: IElementoTabelaNutr
         mm(model.dimensoes.larguraMaximaMm),
         1,
     );
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 
 const desenharLinhaGrossa = (ctx: CanvasRenderingContext2D, model: IElementoTabelaNutricionalModel, yMm: number, mm: any) => {
@@ -580,7 +581,7 @@ const desenharLinhaGrossa = (ctx: CanvasRenderingContext2D, model: IElementoTabe
         mm(model.dimensoes.larguraMaximaMm - 1.8),
         1,
     );
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 
 const desenharLinhaContornoHorizontal = (ctx: CanvasRenderingContext2D, model: IElementoTabelaNutricionalModel, yMm: number, mm: any) => {
@@ -597,7 +598,7 @@ const desenharLinhaContornoHorizontal = (ctx: CanvasRenderingContext2D, model: I
         mm(tamanhoLinhaContornoTotalMM),
         1,
     );
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 
 const desenharLinhaContornoVerticalDireita = (ctx: CanvasRenderingContext2D, model: IElementoTabelaNutricionalModel, yMm: number, xMm: number, mm: any, alturaLinhaVertical: number) => {
@@ -611,7 +612,7 @@ const desenharLinhaContornoVerticalDireita = (ctx: CanvasRenderingContext2D, mod
         1,
         mm(alturaLinhaVertical),
     );
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 
 const desenharLinhaContornoVerticalEsquerda = (ctx: CanvasRenderingContext2D, model: IElementoTabelaNutricionalModel, yMm: number, xMm: number, mm: any, alturaLinhaVertical: number) => {
@@ -624,7 +625,7 @@ const desenharLinhaContornoVerticalEsquerda = (ctx: CanvasRenderingContext2D, mo
         1,
         mm(alturaLinhaVertical),
     );
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 
 export const desenharQuadradoSeparador = (ctx: CanvasRenderingContext2D, mm: any, yMm: number, xMm: number) => {

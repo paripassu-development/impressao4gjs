@@ -1,4 +1,4 @@
-import {FONTES, FONTES_NUTRICIONAL_VERTICAL} from "../fonts/fonts";
+import {FONTES, FONTES_CODIGO_BARRAS, FONTES_NUTRICIONAL_LINEAR, FONTES_NUTRICIONAL_VERTICAL, FONTES_NUTRICIONAL_VERTICAL_REDUZIDA} from "../fonts/fonts";
 
 export interface IValoresRotacao {
     [index: number]: {texto: string, valor: string};
@@ -3244,7 +3244,7 @@ const METADADOS_ELEMENTOS: any[] = [
                         nome: "ras.ui.4g.etiqueta.configuracao.nome_fonte",
                         descricao: "ras.ui.4g.etiqueta.configuracao.tabela_nutricional.nome_fonte.descricao",
                         tipo: "OPTIONS",
-                        opcoes: FONTES_NUTRICIONAL_VERTICAL,
+                        opcoes: FONTES_NUTRICIONAL_VERTICAL_REDUZIDA,
                         obrigatorio: true,
                         campo: "fonte.nome",
                         padrao: "arial",
@@ -4318,7 +4318,7 @@ const METADADOS_ELEMENTOS: any[] = [
                         nome: "ras.ui.4g.etiqueta.configuracao.nome_fonte",
                         descricao: "ras.ui.4g.etiqueta.configuracao.tabela_nutricional.nome_fonte.descricao",
                         tipo: "OPTIONS",
-                        opcoes: FONTES,
+                        opcoes: FONTES_NUTRICIONAL_LINEAR,
                         obrigatorio: true,
                         campo: "fonte.nome",
                         padrao: "arial",
@@ -6521,7 +6521,7 @@ const METADADOS_ELEMENTOS: any[] = [
                         nome: "ras.ui.4g.etiqueta.configuracao.nome_fonte",
                         descricao: "ras.ui.4g.etiqueta.configuracao.codigo_barras.nome_fonte.descricao",
                         tipo: "OPTIONS",
-                        opcoes: FONTES,
+                        opcoes: FONTES_CODIGO_BARRAS,
                         obrigatorio: true,
                         campo: "fonte.nome",
                         padrao: "consolas",

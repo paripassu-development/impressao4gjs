@@ -1,3 +1,4 @@
+import {applyForcaContorno, strokeTextWithContorno} from "../core/util/contorno-do-texto";
 import {fabric} from "fabric";
 import {abreviacoes} from "../core/constants/constants-impressao";
 import {
@@ -128,7 +129,7 @@ const drawTable = async (ctx: CanvasRenderingContext2D, fabricCanvas: fabric.Can
     ctx.rotate(degrees * Math.PI / 180);
     ctx.fillStyle = BLACK;
     ctx.strokeStyle = BLACK;
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    applyForcaContorno(ctx, model.fonte.forcaContorno);
     const larguraMaxima = model.dimensoes.larguraMaximaMm;
     let yMm = model.posicao.yMm;
     // Altura 3.8mm
@@ -300,7 +301,7 @@ const drawTable = async (ctx: CanvasRenderingContext2D, fabricCanvas: fabric.Can
                     if (!!fabricCanvas) {
                         writeFabricText(fabricCanvas, ctx, nomeNutriente, obj.xMm, yMm, larguraMaxima, mm, {degrees});
                     } else {
-                        ctx.strokeText(nomeNutriente, mm(obj.xMm), mm(yMm), mm(model.dimensoes.larguraMaximaMm));
+                        strokeTextWithContorno(ctx, nomeNutriente, mm(obj.xMm), mm(yMm), mm(model.dimensoes.larguraMaximaMm));
                     }
                     strokeAlignedText(ctx, fabricCanvas, larguraMaxima, fillTemplate(obj.id, textBindings),
                         obj.xMm, yMm, mm, TextAlign.RIGHT, degrees);
@@ -333,7 +334,7 @@ const drawTable = async (ctx: CanvasRenderingContext2D, fabricCanvas: fabric.Can
                 if (!!fabricCanvas) {
                     writeFabricText(fabricCanvas, ctx, montaRotuloDinamicoUnidadePorcaoTabelaVertical(nutriente.rotulo, porcaoNutricional), model.posicao.xMm, yMm, larguraMaxima, mm, {degrees});
                 } else {
-                    ctx.strokeText(montaRotuloDinamicoUnidadePorcaoTabelaVertical(nutriente.rotulo, porcaoNutricional), mm(model.posicao.xMm + ESPACAMENTO_CONTORNO_TABELA_EM_PT), mm(yMmTextoRotulo), mm(model.dimensoes.larguraMaximaMm));
+                    strokeTextWithContorno(ctx, montaRotuloDinamicoUnidadePorcaoTabelaVertical(nutriente.rotulo, porcaoNutricional), mm(model.posicao.xMm + ESPACAMENTO_CONTORNO_TABELA_EM_PT), mm(yMmTextoRotulo), mm(model.dimensoes.larguraMaximaMm));
                 }
                 if (TABELA_SIMPLIFICADA === false) {
                     strokeAlignedText(ctx, fabricCanvas, larguraMaxima, nutriente.qt100, calcularPosicaoCentralizadaTabelaNutricional("v2Reduzida", "qt100", posicaoX100g, nutriente.qt100),
@@ -374,7 +375,7 @@ const drawTable = async (ctx: CanvasRenderingContext2D, fabricCanvas: fabric.Can
                 if (!!fabricCanvas) {
                     writeFabricText(fabricCanvas, ctx, parametro.rotulo, model.posicao.xMm, yMm, larguraMaxima, mm, {degrees});
                 } else {
-                    ctx.strokeText(parametro.rotulo, mm(model.posicao.xMm + ESPACAMENTO_CONTORNO_TABELA_EM_PT), mm(yMmTextoRotulo), mm(model.dimensoes.larguraMaximaMm));
+                    strokeTextWithContorno(ctx, parametro.rotulo, mm(model.posicao.xMm + ESPACAMENTO_CONTORNO_TABELA_EM_PT), mm(yMmTextoRotulo), mm(model.dimensoes.larguraMaximaMm));
                 }
                 if (TABELA_SIMPLIFICADA === false) {
                     strokeAlignedText(ctx, fabricCanvas, larguraMaxima, parametro.qt100, calcularPosicaoCentralizadaTabelaNutricional("v2Reduzida", "qt100", posicaoX100g, parametro.qt100),
@@ -513,7 +514,7 @@ const desenharLinha = (ctx: CanvasRenderingContext2D, model: IElementoTabelaNutr
         mm(model.dimensoes.larguraMaximaMm - 0.8), // define tamanho linha horizontal para não encostar nas bordas
         1,
     );
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 
 const desenharLinhaContornoHorizontal = (ctx: CanvasRenderingContext2D, model: IElementoTabelaNutricionalModel, yMm: number, mm: any) => {
@@ -530,7 +531,7 @@ const desenharLinhaContornoHorizontal = (ctx: CanvasRenderingContext2D, model: I
         mm(tamanhoLinhaContornoTotalMM),
         1,
     );
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 
 const desenharLinhaContornoVerticalDireita = (ctx: CanvasRenderingContext2D, model: IElementoTabelaNutricionalModel, yMm: number, xMm: number, mm: any, alturaLinhaVertical: number) => {
@@ -544,7 +545,7 @@ const desenharLinhaContornoVerticalDireita = (ctx: CanvasRenderingContext2D, mod
         1,
         mm(alturaLinhaVertical),
     );
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 
 const desenharLinhaContornoVerticalEsquerda = (ctx: CanvasRenderingContext2D, model: IElementoTabelaNutricionalModel, yMm: number, xMm: number, mm: any, alturaLinhaVertical: number) => {
@@ -558,7 +559,7 @@ const desenharLinhaContornoVerticalEsquerda = (ctx: CanvasRenderingContext2D, mo
         1,
         mm(alturaLinhaVertical),
     );
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 
 const desenharLinhaVertical = (ctx: CanvasRenderingContext2D, model: IElementoTabelaNutricionalModel, yMm: number, xMm: number, mm: any, alturaLinhaVertical: number) => {
@@ -572,7 +573,7 @@ const desenharLinhaVertical = (ctx: CanvasRenderingContext2D, model: IElementoTa
         1,
         mm(alturaLinhaVertical),
     );
-    ctx.lineWidth = model.fonte.forcaContorno || 0;
+    applyForcaContorno(ctx, model.fonte.forcaContorno);
 };
 
 const calcularDiferencaDpiLarguraMaximaMm = (dpi: number, larguraMm: number): number => {

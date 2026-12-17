@@ -15,6 +15,7 @@ import {tabelaNutricionalLinear} from "./tabela-nutricional-linear";
 import {tabelaNutricionalV2} from "./tabela-nutricional-v2";
 import {tabelaNutricionalVertical} from "./tabela-nutricional-vertical";
 import {tabelaNutricionalVerticalReduzida} from "./tabela-nutricional-vertical-reduzida";
+import {drawNutritionTable, usesTabelaDoEditor} from "./tabela-nutricional-desenho";
 import {text} from "./text";
 
 export const GS1_DATE_PATTERN = "YYmmDD";
@@ -54,6 +55,7 @@ export interface IImpressao {
 
 export interface IEtiqueta {
     dimensoes: IEtiquetaDimensoes;
+    desenhoDaTabelaNutricional?: string;
 }
 
 export interface IEtiquetaDimensoes {
@@ -166,21 +168,33 @@ const create = async (id: string, model: IEtiquetaDocModel, textBindings?: any) 
             },
             tabelaNutricionalVertical: (): Promise<any> => {
                 return new Promise((resolve) => {
-                    tabelaNutricionalVertical.drawTable(ctx, fabricCanvas, model.impressao.resolucaoDpi, elemento, textBindings);
+                    if (usesTabelaDoEditor(model)) {
+                        drawNutritionTable(ctx, model.impressao.resolucaoDpi, elemento, textBindings, "tabular", "regular");
+                    } else {
+                        tabelaNutricionalVertical.drawTable(ctx, fabricCanvas, model.impressao.resolucaoDpi, elemento, textBindings);
+                    }
                     // @ts-ignore
                     resolve();
                 });
             },
             tabelaNutricionalVerticalReduzida: (): Promise<any> => {
                 return new Promise((resolve) => {
-                    tabelaNutricionalVerticalReduzida.drawTable(ctx, fabricCanvas, model.impressao.resolucaoDpi, elemento, textBindings);
+                    if (usesTabelaDoEditor(model)) {
+                        drawNutritionTable(ctx, model.impressao.resolucaoDpi, elemento, textBindings, "tabular", "compact");
+                    } else {
+                        tabelaNutricionalVerticalReduzida.drawTable(ctx, fabricCanvas, model.impressao.resolucaoDpi, elemento, textBindings);
+                    }
                     // @ts-ignore
                     resolve();
                 });
             },
             tabelaNutricionalLinear: (): Promise<any> => {
                 return new Promise((resolve) => {
-                    tabelaNutricionalLinear.drawTable(ctx, fabricCanvas, model.impressao.resolucaoDpi, elemento, textBindings);
+                    if (usesTabelaDoEditor(model)) {
+                        drawNutritionTable(ctx, model.impressao.resolucaoDpi, elemento, textBindings, "linear", "compact");
+                    } else {
+                        tabelaNutricionalLinear.drawTable(ctx, fabricCanvas, model.impressao.resolucaoDpi, elemento, textBindings);
+                    }
                     // @ts-ignore
                     resolve();
                 });

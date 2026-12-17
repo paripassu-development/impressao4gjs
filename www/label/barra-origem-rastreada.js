@@ -1,5 +1,6 @@
 "use strict";
 exports.__esModule = true;
+var contorno_do_texto_1 = require("../core/util/contorno-do-texto");
 var constants_impressao_1 = require("../core/constants/constants-impressao");
 var canvas_utils_1 = require("../core/util/canvas-utils");
 var draw_utils_1 = require("../core/util/draw-utils");
@@ -17,7 +18,7 @@ var drawBarraOrigemRastreada = function (id, ctx, dpi, model) {
         valorTexto: model.valor,
         negrito: model.fonte.negrito,
         forcaContorno: model.fonte.forcaContorno,
-        nomeFonte: model.fonte.nome
+        nomeFonte: model.fonte.nome,
     });
     ctx.drawImage(barraOrigemRastreada, mm(model.posicao.xMm), mm(model.posicao.yMm));
     ctx.restore();
@@ -77,10 +78,10 @@ var createBarraOrigemRastreada = function (id, options) {
     ctx.strokeStyle = corPreta;
     var tamanhoFonteTexto = 26;
     ctx.font = (options.negrito ? "bold" : "") + " " + tamanhoFonteTexto + "px " + options.nomeFonte;
-    ctx.lineWidth = options.forcaContorno || 0;
+    contorno_do_texto_1.applyForcaContorno(ctx, options.forcaContorno);
     var posicaoX = 68;
     var posicaoY = 24;
-    ctx.strokeText(textoBarra, posicaoX, posicaoY, 400);
+    contorno_do_texto_1.strokeTextWithContorno(ctx, textoBarra, posicaoX, posicaoY, 400);
     ctx.fillText(textoBarra, posicaoX, posicaoY, 400);
     return document.getElementById(nomeElementoCanvas);
 };

@@ -1,0 +1,8 @@
+@font-face {
+    font-family: 'ocr-b';
+    src: url('./OCR-B.woff2') format('woff2'),
+    url('./OCR-B.woff') format('woff'),
+    url('./OCR-B.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
